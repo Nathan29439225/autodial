@@ -12,7 +12,7 @@ dependencies:
   cupertino_icons: ^1.0.6
   shared_preferences: ^2.2.2
   fl_chart: ^0.68.0
-  mobile_scanner: ^3.5.7
+
   qr_flutter: ^4.1.0
 
 dev_dependencies:

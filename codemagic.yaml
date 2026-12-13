@@ -23,6 +23,7 @@ workflows:
           python3 -c "import pathlib; p=pathlib.Path('android/app/build.gradle.kts'); t=p.read_text() if p.exists() else ''; t=t.replace('flutter.compileSdkVersion','34'); t=t.replace('flutter.targetSdkVersion','34'); t=t.replace('compileSdk = 33','compileSdk = 34'); t=t.replace('targetSdk = 33','targetSdk = 34'); p.write_text(t) if p.exists() else None"
       - name: Build APK
         script: |
+          flutter create . --platforms=android
           flutter build apk --release
     artifacts:
       - build/app/outputs/flutter-apk/app-release.apk

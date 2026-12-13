@@ -16,6 +16,7 @@ workflows:
           cp /tmp/main.dart lib/main.dart
           cp /tmp/pubspec.yaml pubspec.yaml
           flutter pub get
+                    python3 -c "import pathlib,glob; [pathlib.Path(f).write_text(pathlib.Path(f).read_text().replace('compileSdk = 33','compileSdk = 34').replace('targetSdk = 33','targetSdk = 34')) for f in glob.glob('android/app/build.gradle*')]"
       - name: Build APK
         script: flutter build apk --release
     artifacts:

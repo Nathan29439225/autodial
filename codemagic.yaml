@@ -24,8 +24,10 @@ workflows:
       - name: Build APK
         script: |
           flutter create . --platforms=android
-          sed -i "s/compileSdk.*/compileSdk 34/" android/app/build.gradle
-          sed -i "s/targetSdk.*/targetSdk 34/" android/app/build.gradle
+          sed -i "s/compileSdk.*/compileSdk = 34/" android/app/build.gradle
+          sed -i "s/compileSdk.*/compileSdk = 34/" android/app/build.gradle.kts
+          sed -i "s/targetSdk.*/targetSdk = 34/" android/app/build.gradle
+          sed -i "s/targetSdk.*/targetSdk = 34/" android/app/build.gradle.kts
           flutter build apk --release
     artifacts:
       - build/app/outputs/flutter-apk/app-release.apk
